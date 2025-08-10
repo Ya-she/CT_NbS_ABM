@@ -1,0 +1,48 @@
+## Installation
+
+**Using conda (recommended for GeoPandas):**
+```bash
+conda create -n cpt-nbs python=3.11 -y
+conda activate cpt-nbs
+pip install -r requirements.txt
+If GeoPandas fails to install via pip, use: bash
+
+conda install -c conda-forge geopandas shapely fiona pyproj rtree
+pip install mesa seaborn numba matplotlib pandas numpy
+Running the Model
+From the folder containing run_model.py
+
+python run_model.py
+This will generate:
+
+results_long.csv – per-ward, per-month metrics
+
+results_global.csv – global metrics
+
+displacement_log.csv – all move-in/out events
+
+final_household_demographics.csv – final population by ward and race
+
+Creating Visualisations
+After running the model:
+
+python Visualisations.py
+Generates:
+
+Time series plots per ward and overall
+
+Race × ward bar charts for moves
+
+Mover income boxplots and trends
+
+Ward-level vacancy and move-out choropleths
+
+Data Inputs
+grid_capetown.csv – grid mesh of Cape Town wards
+
+ctdata.csv – demographic and economic data per ward
+
+Shapefile – boundaries for ward-level mapping
+
+Notes
+The simulation step is monthly.
